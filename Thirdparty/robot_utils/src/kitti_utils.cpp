@@ -11,6 +11,8 @@
 #include <fstream>
 #include "dataset/kitti_definition.h"
 
+#include <boost/filesystem/directory.hpp>
+
 namespace kitti_utils {
 
     std::string GetPCDPath(std::string dataset_root, int seq, int frame_id) {

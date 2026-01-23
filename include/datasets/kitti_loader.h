@@ -15,6 +15,8 @@
 #include "dataset/kitti_utils.h"
 #include "datasets/dataloader.h"
 
+#include <boost/filesystem/directory.hpp>
+
 class KittiLoader : public DataLoader {
 
 public:

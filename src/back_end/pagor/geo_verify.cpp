@@ -7,6 +7,8 @@
 #include <pcl/search/kdtree.h>
 #include "nanoflann/KDTreeVectorOfVectorsAdaptor.h"
 #include "robot_utils/lie_utils.h"
+
+#include <pcl/common/transforms.h>
 #include <pcl/io/pcd_io.h>
 
 using namespace g3reg;
@@ -170,6 +172,7 @@ Eigen::Matrix4d GeometryVerify(typename pcl::PointCloud<pcl::PointXYZ>::Ptr src_
     pcl::PointCloud<pcl::PointXYZ>::Ptr src_cloud_down(new pcl::PointCloud<pcl::PointXYZ>);
     pcl::PointCloud<pcl::PointXYZ>::Ptr tgt_cloud_down(new pcl::PointCloud<pcl::PointXYZ>);
     double voxel_size = config.plane_resolution;
+
     voxelize(src_cloud, src_cloud_down, voxel_size);
     voxelize(tgt_cloud, tgt_cloud_down, voxel_size);
 
